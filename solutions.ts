@@ -31,13 +31,13 @@ processInput(true);
 processInput(false);
 
 
-const formatCoordinate = (coordinate:readonly[number,number,string]) => {
-const [latitude,longitude, locationName] = coordinate;
-return `Location: ${locationName} (${latitude},${longitude})`
+const formatCoordinate = (coordinate: readonly [number, number, string]): string => {
+  const [latitude, longitude, locationName] = coordinate;
+  return `Location: ${locationName} (${latitude}, ${longitude})`;
 };
 
-formatCoordinate([23.81, 90.41, "Dhaka"]);
-formatCoordinate([22.35, 91.78, "Chittagong"]);
+formatCoordinate([23.81, 90.41, "Dhaka"])
+formatCoordinate([22.35, 91.78, "Chittagong"]); 
 
 
 
@@ -83,28 +83,34 @@ const users = [
 
 pluckValues(users, "name");
 pluckValues(users, "id");
-class Employee{
-    constructor(protected name:string,
-    private baseSalary:number){}
+class Employee {
+  constructor(
+    protected name: string,
+    private baseSalary: number
+  ) {}
 
-    getDetails(){
-        return `Employee:${this.name},Base Salary:${this.baseSalary}`
-    }
-
-}
-class Manager extends Employee{
-    constructor( name:string,
-     baseSalary:number ,private department:string){
-        super(name,baseSalary)
-    }
-    getRoleInfo(){
-        return `Manager of ${this.department}: ${this.name}`
-    }
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`;
+  }
 }
 
-const manager = new Manager("Alice", 500, "Engineering");
-manager.getDetails();
-manager.getRoleInfo();
+class Manager extends Employee {
+  constructor(
+    name: string,
+    baseSalary: number,
+    private department: string
+  ) {
+    super(name, baseSalary);
+  }
+
+  getRoleInfo(): string {
+    return `Manager of ${this.department}: ${this.name}`;
+  }
+}
+
+const manager = new Manager("Alice", 50000, "Engineering");
+manager.getDetails();  
+manager.getRoleInfo();  
 
 const validateAgeAsync = (age: number): Promise<string> => {
   return new Promise<string>((resolve, reject) => {
